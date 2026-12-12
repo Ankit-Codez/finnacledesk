@@ -38,13 +38,17 @@ For each question, write two or three sentences in your own words, with one real
 1.
 Module 1 - We made a gemini API call function which retries 3 times at exponential delays if there is an error.
 2.
+Module 2 - The AI's answer is right because it only cites the given sources which is the handbook. The AI also quotes the rule it has referred which shows the source of the information it is stating.
 3.
 4.
 Module 1 - The function retries 3 times each with more delay in between attempts. This uses exponential backoff giving time for the system to recover.
 5.
 Module 1 - Only synthetic data and prompts are sent to the function which calls the gemini API. The API keys are never sent and stored in .env
 6.
+Module 2 - We used the vector database to break down to convert the question to a vector and then find the k closest rules. The AI then selects any relevant rules based on the questions.
 7.
 Module 1 - It takes 0.5 to 1.5 seconds for each prompt and takes about 50 to 100 tokens depending on the prompt. It takes more time and tokens in case of failure. 
+Module 2 - The answer does not take much time or tokens since we limit the prompt to a maximum of 5 rules instead of using all the rules.
 8.
 Module 1 - In this module we only made changes to one function. This function handles the gemini API call and we also implemented some feature such as exponential delayed retrial to ensure load is not increasing on the model and also wait for sufficient time for it to recover.
+Module 2 - We implemented 3 functions one to break the handbook into rules and search function to find the 5 most relevant rules. The gemini AO filters the reply to find the most relevant and valid rules.
