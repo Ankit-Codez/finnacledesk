@@ -36,10 +36,15 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
+Module 1 - We made a gemini API call function which retries 3 times at exponential delays if there is an error.
 2.
 3.
 4.
+Module 1 - The function retries 3 times each with more delay in between attempts. This uses exponential backoff giving time for the system to recover.
 5.
+Module 1 - Only synthetic data and prompts are sent to the function which calls the gemini API. The API keys are never sent and stored in .env
 6.
 7.
+Module 1 - It takes 0.5 to 1.5 seconds for each prompt and takes about 50 to 100 tokens depending on the prompt. It takes more time and tokens in case of failure. 
 8.
+Module 1 - In this module we only made changes to one function. This function handles the gemini API call and we also implemented some feature such as exponential delayed retrial to ensure load is not increasing on the model and also wait for sufficient time for it to recover.
