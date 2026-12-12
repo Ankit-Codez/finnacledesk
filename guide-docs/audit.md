@@ -120,3 +120,10 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 2: answers from the handbook\"."
 **Done:** Implemented all three functions (split_into_rules, search, found_rule_ids), ran all tests (6 passed), built index (12 rules), tested CLI (FIN-001 cited, FIN-099 excluded), ran check.py (8/8 passed).
 **Decision:** All success criteria met. Moving to Finish.
+
+---
+
+## Finish, 2026-12-12T11:24:53Z
+**Student said:** (continuing from above message)
+**Done:** Updated guide-state.md and audit.md, staged all files, ran key check (no keys found), committed with message "Module 2: answers from the handbook" (commit 59e7374, 9 files changed, 669 insertions).
+**Decision:** Module 2 complete. The desk now answers from the handbook using RAG, and shows only real rule IDs as sources.
