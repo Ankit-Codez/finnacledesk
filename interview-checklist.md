@@ -38,10 +38,12 @@ For each question, write two or three sentences in your own words, with one real
 1.
 Module 1 - We made a gemini API call function which retries 3 times at exponential delays if there is an error.
 Module 3a - We made a MCP server for the appplication which allows it to make use of tools. We have used 2 tools in this module such as search tool which retrieves company policies and the claim tool retrieves employee specific claims.
+Module 3b - We implemented gaurdrails to ensure the user cannot access another employees information and langraph to ensure that it does not lead to unlimited AI calls.
 2.
 Module 2 - The AI's answer is right because it only cites the given sources which is the handbook. The AI also quotes the rule it has referred which shows the source of the information it is stating.
 3.
 Module 3a -  The agent is not allowed to access another employee's claims and is enforced through code. The tool can only access the current user's data and is ensured by passing it internally and cannot be accessed by the LLM.
+Module 3b - The agent does not allow the user to access another employee's information or make unlimited AI calls. A security check rejects the question before it reaches the LLM.
 4.
 Module 1 - The function retries 3 times each with more delay in between attempts. This uses exponential backoff giving time for the system to recover.
 5.
@@ -49,11 +51,14 @@ Module 1 - Only synthetic data and prompts are sent to the function which calls 
 Module 3a - The model receives the user's question, relevant company policies and only the current authorized user's claim information. Synthetic data is used for this.
 6.
 Module 2 - We used the vector database to break down to convert the question to a vector and then find the k closest rules. The AI then selects any relevant rules based on the questions.
+Module 3b - We used the graph data structure and mapped the states to nodes and then edges determnine the steps the model can take. We used it to prevent unlimited calls.
 7.
 Module 1 - It takes 0.5 to 1.5 seconds for each prompt and takes about 50 to 100 tokens depending on the prompt. It takes more time and tokens in case of failure. 
 Module 2 - The answer does not take much time or tokens since we limit the prompt to a maximum of 5 rules instead of using all the rules.
 Module 3a - The tests were passed in 18.59s and we are able to reduce the number of calls and tokens used by only sending the valid, necessary information to the model.
+Module 3b - It uses 2 or 3 AI calls and a maximum of 4 calls to select tools and process the tool's result the limit helps reduce AI cost.
 8.
 Module 1 - In this module we only made changes to one function. This function handles the gemini API call and we also implemented some feature such as exponential delayed retrial to ensure load is not increasing on the model and also wait for sufficient time for it to recover.
 Module 2 - We implemented 3 functions one to break the handbook into rules and search function to find the 5 most relevant rules. The gemini AO filters the reply to find the most relevant and valid rules.
-Module 3a - In this module we implemented a claims tool that allows AI to retrieve employee specific claims securely. We ensured that the emplyee ID is controlled by the application itself. 
+Module 3a - In this module we implemented a claims tool that allows AI to retrieve employee specific claims securely. We ensured that the emplyee ID is controlled by the application itself.
+Module 3b - In this module we implemented lang-graph agent that connects the llm with the tools. We added gaurdrails to ensure there is no unlimited ai calls and to prevent unauthorized access. 
