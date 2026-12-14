@@ -45,6 +45,7 @@ Module 2 - The AI's answer is right because it only cites the given sources whic
 Module 3a -  The agent is not allowed to access another employee's claims and is enforced through code. The tool can only access the current user's data and is ensured by passing it internally and cannot be accessed by the LLM.
 Module 3b - The agent does not allow the user to access another employee's information or make unlimited AI calls. A security check rejects the question before it reaches the LLM.
 Module 4 - The agent is not allowed to make a decision on its own. Instead it uses the business rules to decide wether a claim should be accepted, rejected or be forwarded to the manager. The decision does not depend only on the model.
+Module 5 - The agent is not allowed to approve or reject claims on its own. The final decision must be made by the manager and its status cannot be changed through the same link.
 4.
 Module 1 - The function retries 3 times each with more delay in between attempts. This uses exponential backoff giving time for the system to recover.
 5.
@@ -54,6 +55,7 @@ Module 3a - The model receives the user's question, relevant company policies an
 Module 2 - We used the vector database to break down to convert the question to a vector and then find the k closest rules. The AI then selects any relevant rules based on the questions.
 Module 3b - We used the graph data structure and mapped the states to nodes and then edges determnine the steps the model can take. We used it to prevent unlimited calls.
 Module 4 - We use a set for quick lookup to check for duplicate bills. We also used a decision table to store the business rules.
+Module 5 - We use a state machine to manage the claim status. A claim is in the waiting state and can move only to accepted or rejected state. We also use a database to ensure claims are processed once.
 7.
 Module 1 - It takes 0.5 to 1.5 seconds for each prompt and takes about 50 to 100 tokens depending on the prompt. It takes more time and tokens in case of failure. 
 Module 2 - The answer does not take much time or tokens since we limit the prompt to a maximum of 5 rules instead of using all the rules.
@@ -66,3 +68,4 @@ Module 2 - We implemented 3 functions one to break the handbook into rules and s
 Module 3a - In this module we implemented a claims tool that allows AI to retrieve employee specific claims securely. We ensured that the emplyee ID is controlled by the application itself.
 Module 3b - In this module we implemented lang-graph agent that connects the llm with the tools. We added gaurdrails to ensure there is no unlimited ai calls and to prevent unauthorized access.
 Module 4 - We implemented a rule based claim validation system that checks claims against company policies and detect duplicate claims.  
+Module 5 - We implemented a human in the loop to ensure that the manager can make the final decision. We also added security checks to ensure we can prevent fraud.
