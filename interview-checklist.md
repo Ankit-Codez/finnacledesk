@@ -39,8 +39,10 @@ For each question, write two or three sentences in your own words, with one real
 Module 1 - We made a gemini API call function which retries 3 times at exponential delays if there is an error.
 Module 3a - We made a MCP server for the appplication which allows it to make use of tools. We have used 2 tools in this module such as search tool which retrieves company policies and the claim tool retrieves employee specific claims.
 Module 3b - We implemented gaurdrails to ensure the user cannot access another employees information and langraph to ensure that it does not lead to unlimited AI calls.
+Module 6 - We used a file to store test cases, replay mode to reuse recorded LLM responses and Github actions to run tests automatically.
 2.
 Module 2 - The AI's answer is right because it only cites the given sources which is the handbook. The AI also quotes the rule it has referred which shows the source of the information it is stating.
+Module 6 - We use test cases and check if normal receipts are approved automatically and if changing the policy limit the evaluation catches the error.
 3.
 Module 3a -  The agent is not allowed to access another employee's claims and is enforced through code. The tool can only access the current user's data and is ensured by passing it internally and cannot be accessed by the LLM.
 Module 3b - The agent does not allow the user to access another employee's information or make unlimited AI calls. A security check rejects the question before it reaches the LLM.
@@ -62,6 +64,7 @@ Module 2 - The answer does not take much time or tokens since we limit the promp
 Module 3a - The tests were passed in 18.59s and we are able to reduce the number of calls and tokens used by only sending the valid, necessary information to the model.
 Module 3b - It uses 2 or 3 AI calls and a maximum of 4 calls to select tools and process the tool's result the limit helps reduce AI cost.
 Module 4 - Claim validation is performed using normal python code instead of asking the llm. This helps reduce the cost of tokens.
+Module 6 - Latency median is 3.73s per case over the 12 cases. Cost 16 AI calls, 16752 input and 1598 output tokens in total.
 8.
 Module 1 - In this module we only made changes to one function. This function handles the gemini API call and we also implemented some feature such as exponential delayed retrial to ensure load is not increasing on the model and also wait for sufficient time for it to recover.
 Module 2 - We implemented 3 functions one to break the handbook into rules and search function to find the 5 most relevant rules. The gemini AO filters the reply to find the most relevant and valid rules.
@@ -69,3 +72,4 @@ Module 3a - In this module we implemented a claims tool that allows AI to retrie
 Module 3b - In this module we implemented lang-graph agent that connects the llm with the tools. We added gaurdrails to ensure there is no unlimited ai calls and to prevent unauthorized access.
 Module 4 - We implemented a rule based claim validation system that checks claims against company policies and detect duplicate claims.  
 Module 5 - We implemented a human in the loop to ensure that the manager can make the final decision. We also added security checks to ensure we can prevent fraud.
+Module 6 - We added two evaluation cases for normal and suspicious receipts. We used the existing evaluation system and Github actions to run tests automatically.
